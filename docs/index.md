@@ -67,7 +67,6 @@ We want to check whether the city (government departments and government contrac
 
 Different service requests require different amounts of time and resources. Removing litter from a sidewalk may take several hours, while tree maintenance may require an inspection and scheduling. Differences in the composition of service requests could therefore influence overall closure times across neighborhoods.
 
-Our analysis aims to help San Francisco city departments, urban planners, and community organizations identify differences in municipal service performance and determine which services warrant further investigation.
 
 ### Research Question
 
@@ -76,8 +75,6 @@ Our analysis aims to help San Francisco city departments, urban planners, and co
 - **Area and unit:** City and County of San Francisco, census tracts.
 - **Time frame:** January 2022 to December 2025.
 - **Our hypothesis:** Lower-income tracts wait longer than higher-income tracts.
-
-Our findings indicate that lower-income census tracts do not consistently experience longer closure times. The direction and magnitude of these differences vary across service categories, locations, and years.
 
 ## 2. Data Sources and Cleaning
 
