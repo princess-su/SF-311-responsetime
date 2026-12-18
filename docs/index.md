@@ -122,19 +122,17 @@ After applying the cleaning and exclusion criteria described in Section 2.2, we 
 
 ### 2.4 Cleaning Census Data
 
-The ACS 2020–2024 5-year estimates contained 244 San Francisco census tracts.
+The ACS 2020–2024 5-year estimates contained 244 San Francisco census tracts. We applied the following cleaning criteria to ensure the reliability of our income classification.
 
-- 10 missing-income codes set to missing, not zero.
-- 10 tracts top-coded at $250,001, flagged.
-- 29 tracts with CV above 0.30 (CV = MOE ÷ 1.645 ÷ estimate), considered unreliable.
-- 3 tracts with zero population.
-- 205 tracts have a reliable income.
+- **Missing income estimates:** 10 tracts were excluded because their median household income was unavailable.
+- **Unreliable income estimates:** 29 tracts with a coefficient of variation (CV) above 0.30 were excluded to reduce the risk of incorrectly classifying census tracts into income groups.
+- **Minimum population:** 2 additional tracts with fewer than 500 residents were excluded to reduce the influence of sparsely populated areas.
 
 The coefficient of variation measures the uncertainty of an estimate relative to its value. We excluded unreliable income estimates because they could result in incorrectly classifying census tracts into income groups.
 
 We also required a minimum population of 500 residents to reduce the influence of sparsely populated tracts.
 
-After matching eligible tracts to the geographic boundary dataset, 203 census tracts were included in our income classification.
+After matching eligible tracts to the geographic boundary dataset, **203** census tracts were included in our income classification.
 
 ## 3. Methods
 
