@@ -99,9 +99,9 @@ The following cleaning rules were applied sequentially. Each removed observation
 | Cleaning Rule | Records Removed | Justification |
 |---|---:|---|
 | Test records | 546 | Artificial records used for testing |
-| Request types outside scope | 300,264 | Included permit applications, general inquiries, payment status requests, and internal administrative records. We excluded these categories because their closure times do not represent comparable location-based municipal services |
-| Request subtypes outside scope | 32,354 | Included non-repair requests related to litter receptacles and sewer requests assigned to Water or Hydrant queues. These subtypes were excluded because they involve different service procedures from the categories under study|
-| Non-City handlers | 87,805 | External service providers like AT&T, PG&E, USPS because their service procedures fall outside the City's direct responsibility|
+| Request types outside scope | 300,264 | Permit applications, general inquiries, payment status requests, and internal records do not represent comparable location-based services|
+| Request subtypes outside scope | 32,354 | Non-repair litter receptacle requests and sewer cases assigned to Water or Hydrant queues involve different service procedures|
+| Non-City handlers | 87,805 | External providers such as AT&T, PG&E, and USPS operate outside the City's direct responsibility|
 | Duplicate or routing queues | 87,487 | Cases held or redirected |
 | Closed as duplicate | 212,826 | Another request covers the same issue |
 | Transferred | 25,723 | Responsibility transferred elsewhere |
@@ -113,9 +113,10 @@ The following cleaning rules were applied sequentially. Each removed observation
 
 After cleaning, **2,110,206 service requests remained in our dataset.**
 
+
 ### 2.3 Service Request Types
 
-We selected 16 service request types involving identifiable geographic locations and actions performed by City departments or City contractors.
+After excluding request types and subtypes outside the study scope, we retained 16 service request types involving identifiable geographic locations and actions performed by City departments or City contractors. These selection criteria allow us to compare municipal service performance across census tracts and income groups.
 
 | | | |
 |---|---|---|
