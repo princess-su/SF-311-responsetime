@@ -138,11 +138,9 @@ After matching eligible tracts to the geographic boundary dataset, **203** censu
 
 ### 3.1 Spatial Join
 
-After performing data cleaning, we converted each request's longitude and latitude into a geographic point using GeoPandas.
+We projected both the request points and census tract boundaries to **EPSG:2227 (NAD83 / California zone 3, feet)**. This projected coordinate system covers the San Francisco area.
 
-We projected both the request points and census tract boundaries to **EPSG:2227 (NAD83 / California zone 3, feet)**. This projected coordinate system covers San Francisco and provides a consistent spatial reference for both datasets.
-
-We then used GeoPandas’ spatial join with the within predicate to identify the census tract containing each request. For unmatched points, we performed an additional intersection check to identify points located directly on tract boundaries.
+We used GeoPandas’ spatial join with the "within" predicate to identify the census tract containing each request. For unmatched points, an additional intersection check is enforced to identify points located directly on tract boundaries.
 
 | Spatial Join Result | Requests |
 |---|---:|
@@ -151,7 +149,7 @@ We then used GeoPandas’ spatial join with the within predicate to identify the
 | Unmatched requests | 563 |
 | Requests with an eligible income group | 1,754,417 |
 
-We preserved unmatched observations in the cleaned dataset and excluded them from tract-level summaries. Unlike the nearest-tract assignment proposed initially, this approach avoids assigning uncertain locations to potentially incorrect tracts.
+We kept unmatched observations in the cleaned dataset and excluded them from tract-level summaries. Unlike the nearest-tract assignment proposed initially, this helps avoid assigning uncertain locations to potentially incorrect tracts.
 
 ### 3.2 Income Classification
 
@@ -178,26 +176,23 @@ For each request, we calculated the time between its opening and closing timesta
 
 We used the median because a few requests stay open for months and pull the average up.
 
-Of the 2,110,206 cleaned requests, 62,888 (3.0%) remained open at the time of download. We retained these requests when calculating service volume and the percentage of open cases but excluded them from median closure time calculations because their final durations were unknown.
-
 Requests closed in a later calendar year were assigned to the year in which they were originally opened.
 
 ### 3.4 Comparing Similar Service Requests
 
 The meaning of a closed request varies across service categories. We classified requests into four closure kinds.
 
-| Closure Kind | Meaning | Example |
-|---|---|---|
-| Work done | Cleaning, repair or removal performed | Street Cleaning |
-| Officer visit | An officer or outreach team visits the location | Parking Enforcement |
-| Owner notified | The City inspects or notifies the property owner | Private-property graffiti |
-| Inspected and scheduled | The issue is scheduled for future work | Tree Maintenance |
+| Closure Kind | Meaning |
+|---|--- |
+| Work Done | Cleaning, repair or removal performed | 
+| Officer Visit | An officer or outreach team visits the location | 
+| Owner Notified | The City inspects or notifies the property owner | 
+| Inspected and Scheduled | The issue is scheduled for future work | 
 
-For example, graffiti on public property may be removed by a City department, while graffiti on private property may result in the property owner receiving a notice. Combining these cases would compare two different administrative processes.
+We want to specify this because a service type could fall into multiple clousure kind. For example, graffiti on public property may be removed by a City department (Work Done), while graffiti on private property may result in the property owner receiving a notice (Owner Notified). Combining these cases would compare two different administrative processes.
 
-Separating the 16 request types by closure kind produced 20 distinct comparison groups.
+Separating the 16 request types by closure kind produced 20 distinct comparison groups, so not every service type have multiple closure kinds.
 
-We required at least 30 closed requests for each income-group median and 10 closed requests for each individual tract median to reduce the influence of small samples.
 
 ## 4. Results and Analysis
 
