@@ -90,9 +90,35 @@ We obtained data from three primary sources.
 
 The 311 dataset was downloaded month by month through the DataSF API. We verified that the number of downloaded records matched the API total for each month.
 
-The original dataset contained 4,374,680 requests opened between 2020 and 2025. We restricted our analysis to the four most recent complete calendar years available, leaving 3,113,792 requests opened between 2022 and 2025.
+The original dataset contained 4,374,680 requests opened between 2020 and 2025. We selected those from 2022 to 2025, so a total of 3,113,792 requests.
 
-### 2.2 Selection of Service Request Types
+### 2.2 Cleaning 311 Dataset
+
+The following cleaning rules were applied sequentially. Each removed observation was counted under the first rule it violated to avoid double-counting.
+
+| Cleaning Rule | Records Removed | Justification |
+|---|---:|---|
+| Test records | 546 | Artificial records used for testing |
+| Request types outside scope | 300,264 | Included permit applications, general inquiries, payment status requests, and internal administrative records. We excluded these categories because their closure times do not represent comparable location-based municipal services |
+| Request subtypes outside scope | 32,354 | Included non-repair requests related to litter receptacles and sewer requests assigned to Water or Hydrant queues. These subtypes were excluded because they involve different service procedures from the categories under study
+ |
+| Non-City handlers | 87,805 | External service providers like AT&T, PG&E, USPS because their service procedures fall outside the City's direct responsibility|
+| Duplicate or routing queues | 87,487 | Cases held or redirected |
+| Closed as duplicate | 212,826 | Another request covers the same issue |
+| Transferred | 25,723 | Responsibility transferred elsewhere |
+| Administrative closure | 74,975 | Closed through administrative procedures |
+| Not actionable | 45,879 | Invalid, cancelled or incomplete requests |
+| Impossible dates | 5,008 | Invalid opening or closing timestamps |
+| Missing coordinates | 130,697 | Cannot be mapped to a tract |
+| Outside San Francisco | 22 | Outside the geographic study area |
+
+These exclusions were important because a request marked as closed does not necessarily indicate that a service was performed.
+
+For example, a duplicate request may be closed immediately because another case already exists. Similarly, a transferred request may be closed when another organization assumes responsibility. Including these cases could artificially reduce estimated closure times.
+
+After cleaning, **2,110,206 service requests remained in our dataset.**
+
+### 2.3 Selection of Service Request Types
 
 We selected 16 service request types involving identifiable geographic locations and actions performed by City departments or City contractors.
 
@@ -109,32 +135,7 @@ We excluded categories such as permit applications, general inquiries, payment s
 
 Requests handled by external organizations such as PG&E, AT&T, and USPS were also excluded because their service procedures fall outside the City's direct responsibility.
 
-### 2.3 Cleaning the 311 Dataset
 
-We standardized service categories to account for the June 2024 category rename, interpreted dates in San Francisco time, and converted placeholder coordinates of (0,0) into missing values.
-
-The following cleaning rules were applied sequentially. Each removed observation was counted under the first rule it violated to avoid double-counting.
-
-| Cleaning Rule | Records Removed | Justification |
-|---|---:|---|
-| Test records | 546 | Artificial records used for testing |
-| Request types outside scope | 300,264 | Outside selected service categories |
-| Request subtypes outside scope | 32,354 | Different service procedures |
-| Non-City handlers | 87,805 | External service providers |
-| Duplicate or routing queues | 87,487 | Cases held or redirected |
-| Closed as duplicate | 212,826 | Another request covers the same issue |
-| Transferred | 25,723 | Responsibility transferred elsewhere |
-| Administrative closure | 74,975 | Closed through administrative procedures |
-| Not actionable | 45,879 | Invalid, cancelled or incomplete requests |
-| Impossible dates | 5,008 | Invalid opening or closing timestamps |
-| Missing coordinates | 130,697 | Cannot be mapped to a tract |
-| Outside San Francisco | 22 | Outside the geographic study area |
-
-These exclusions were important because a request marked as closed does not necessarily indicate that a service was performed.
-
-For example, a duplicate request may be closed immediately because another case already exists. Similarly, a transferred request may be closed when another organization assumes responsibility. Including these cases could artificially reduce estimated closure times.
-
-After cleaning, **2,110,206 service requests remained in our dataset.**
 
 ### 2.4 Cleaning Census Data
 
