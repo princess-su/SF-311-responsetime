@@ -100,8 +100,7 @@ The following cleaning rules were applied sequentially. Each removed observation
 |---|---:|---|
 | Test records | 546 | Artificial records used for testing |
 | Request types outside scope | 300,264 | Included permit applications, general inquiries, payment status requests, and internal administrative records. We excluded these categories because their closure times do not represent comparable location-based municipal services |
-| Request subtypes outside scope | 32,354 | Included non-repair requests related to litter receptacles and sewer requests assigned to Water or Hydrant queues. These subtypes were excluded because they involve different service procedures from the categories under study
- |
+| Request subtypes outside scope | 32,354 | Included non-repair requests related to litter receptacles and sewer requests assigned to Water or Hydrant queues. These subtypes were excluded because they involve different service procedures from the categories under study|
 | Non-City handlers | 87,805 | External service providers like AT&T, PG&E, USPS because their service procedures fall outside the City's direct responsibility|
 | Duplicate or routing queues | 87,487 | Cases held or redirected |
 | Closed as duplicate | 212,826 | Another request covers the same issue |
