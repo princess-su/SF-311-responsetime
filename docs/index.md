@@ -1,3 +1,64 @@
+---
+layout: default
+title: SF 311 Service Requests and Census Tract Income
+---
+
+<style>
+body {
+  padding: 0 5%;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.wrapper > header,
+.wrapper > footer {
+  display: none;
+}
+
+.wrapper > section {
+  width: 100%;
+  float: none;
+  border: none;
+  padding: 40px 0;
+}
+
+iframe {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+img {
+  width: 100%;
+}
+
+.chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+h1, h2, h3 {
+  color: #17365d;
+}
+
+h2 {
+  margin-top: 40px;
+}
+</style>
+
+# Do 311 requests take longer to close in San Francisco’s lower-income tracts?
+
+**CYPLAN 101 | Group 5 | Fall 2026**
+
+Shangrui Guo | Junhao Luo | Ryan Su
+
 ## 1. Introduction
 
 San Francisco's 311 service system allows residents to report non-emergency problems, including street and sidewalk cleaning, graffiti, damaged public property, and parking violations. These services affect the cleanliness, accessibility, and overall quality of the urban environment.
@@ -380,44 +441,220 @@ We recommend that San Francisco city departments investigate service-specific di
 
 Future research could incorporate staffing levels, geographic proximity to service facilities, request urgency, and neighborhood-level characteristics. Applying survival analysis and comparing census tracts within similar geographic areas could further clarify the relationship between income, location, and service closure times.
 
-## 7. Reproducibility
 
-Our project was developed using Python and organized into separate modules to improve reproducibility.
+<script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
 
-| Directory | Purpose |
-|---|---|
-| data/ | Raw, processed, and reference datasets |
-| src/data/ | Data acquisition, cleaning, and spatial joins |
-| src/analysis/ | Income classification and summary statistics |
-| src/visualization/ | Static and interactive visualization functions |
-| notebooks/ | Exploratory analysis and validation |
-| logs/ | Cleaning records and data-quality checks |
-| outputs/tables/ | Aggregated results |
-| docs/ | GitHub Pages website |
+<script>
+async function loadFigure2() {
+  const el = document.getElementById("fig2");
 
-The analysis was developed using Python 3.12. Dependencies are listed in requirements.txt.
+  try {
+    const response = await fetch("charts/fig2.json");
 
-To reproduce the analysis, users can install the required packages and execute the pipeline from the repository directory.
+    if (!response.ok) throw new Error("Missing figure data");
 
-```bash
-pip install -r requirements.txt
-python -m src.main
-```
+    const fig = await response.json();
 
-The DataSF dataset is publicly available. Downloading census data and geographic boundaries through IPUMS NHGIS requires a free account and an API key supplied through IPUMS_API_KEY.
+    el.innerHTML = "";
 
-The pipeline downloads and cleans the datasets, performs spatial joins, calculates income quartiles and closure times, and generates the four core visualizations.
+    await Plotly.newPlot(
+      el,
+      fig.data,
+      Object.assign({}, fig.layout, {
+        height: 560,
+        autosize: true,
+        width: undefined
+      }),
+      {
+        responsive: true,
+        displaylogo: false
+      }
+    );
 
-Figure 5 uses Plotly and JavaScript to display the comparison between income groups based on the exported median closure time results.
+  } catch (error) {
+    el.innerHTML =
+      '<a href="charts/#year">Open Figure 2 here</a>';
+  }
+}
 
-We validated our analysis by checking monthly download totals, duplicate request identifiers, invalid closure times, spatial join matches, and sample sizes within each income group.
+async function loadFigure5() {
+  const el = document.getElementById("fig5");
 
-**[Access our complete GitHub repository](https://github.com/KevinG89/SF-311-responsetime)**
+  try {
+    const response = await fetch("charts/index.html");
 
-- [Data Cleaning Notebook](https://github.com/KevinG89/SF-311-responsetime/blob/main/notebooks/clean_data_explore.ipynb)
-- [Exploratory Data Analysis](https://github.com/KevinG89/SF-311-responsetime/blob/main/notebooks/data_EDA.ipynb)
-- [Visualization Notebook](https://github.com/KevinG89/SF-311-responsetime/blob/main/notebooks/charts.ipynb)
-- [Cleaning Logs](https://github.com/KevinG89/SF-311-responsetime/tree/main/logs)
-- [Results Tables](https://github.com/KevinG89/SF-311-responsetime/tree/main/outputs/tables)
+    if (!response.ok) throw new Error("Missing chart page");
 
-## 8. AI Disclosure
+    const html = await response.text();
+
+    const match = html.match(
+      /const\s+GAP\s*=\s*(\[[\s\S]*?\])\s*;/
+    );
+
+    if (!match) throw new Error("Chart data unavailable");
+
+    const rows = JSON.parse(match[1]);
+
+    const data = rows.map(r => ({
+      ...r,
+      gap: r.q1 >= r.q4
+        ? (r.q1 / r.q4 - 1) * 100
+        : -(r.q4 / r.q1 - 1) * 100,
+      open: Math.max(r.o1, r.o4) >= 20
+    })).sort((a,b) => a.gap - b.gap);
+
+    const labels = data.map(r =>
+      r.type + " — " + r.kind + (r.open ? " *" : "")
+    );
+
+    const colors = data.map(r =>
+      Math.abs(r.gap) < 10
+        ? "#a7a7ad"
+        : r.gap > 0
+          ? "#e08a3c"
+          : "#1f4e79"
+    );
+
+    function formatTime(d) {
+      if (d < 2/24) return (d * 1440).toFixed(0) + " min";
+      if (d < 2) return (d * 24).toFixed(1) + " hours";
+      return d.toFixed(1) + " days";
+    }
+
+    const bars = {
+      type: "bar",
+      orientation: "h",
+      x: data.map(r => r.gap),
+      y: labels,
+
+      marker: {
+        color: colors,
+        opacity: data.map(r => r.open ? 0.55 : 1)
+      },
+
+      text: data.map(r =>
+        Math.abs(r.gap).toFixed(1) + "%"
+      ),
+
+      textposition: "outside",
+      cliponaxis: false,
+
+      hovertemplate: data.map(r =>
+        "<b>" + r.type + "</b><br>" +
+        r.kind + "<br>" +
+        "Q1 median: " + formatTime(r.q1) + "<br>" +
+        "Q4 median: " + formatTime(r.q4) + "<br>" +
+        "Q1 still open: " + r.o1 + "%<br>" +
+        "Q4 still open: " + r.o4 + "%<br>" +
+        "Q1 closed: " + r.n1.toLocaleString() + "<br>" +
+        "Q4 closed: " + r.n4.toLocaleString() +
+        "<extra></extra>"
+      )
+    };
+
+    const layout = {
+      height: 750,
+
+      margin: {
+        l: 320,
+        r: 50,
+        t: 70,
+        b: 90
+      },
+
+      font: {
+        family: "Arial",
+        size: 13
+      },
+
+      paper_bgcolor: "#ffffff",
+      plot_bgcolor: "#ffffff",
+      showlegend: false,
+
+      xaxis: {
+        range: [-140,140],
+        tickvals: [-100,-50,0,50,100],
+        ticktext: ["100%","50%","0%","50%","100%"],
+        title: {
+          text: "Difference relative to the shorter median (%)"
+        },
+        gridcolor: "#eaeaea",
+        zeroline: true,
+        zerolinecolor: "#444444",
+        fixedrange: true
+      },
+
+      yaxis: {
+        fixedrange: true,
+        automargin: true
+      },
+
+      shapes: [{
+        type: "rect",
+        xref: "x",
+        yref: "paper",
+        x0: -10,
+        x1: 10,
+        y0: 0,
+        y1: 1,
+        fillcolor: "#eeeeee",
+        line: {width: 0},
+        layer: "below"
+      }],
+
+      annotations: [
+        {
+          x: 0.2,
+          y: 1.07,
+          xref: "paper",
+          yref: "paper",
+          text: "<b>← Q4 waits longer</b>",
+          font: {
+            color: "#1f4e79",
+            size: 15
+          },
+          showarrow: false
+        },
+        {
+          x: 0.8,
+          y: 1.07,
+          xref: "paper",
+          yref: "paper",
+          text: "<b>Q1 waits longer →</b>",
+          font: {
+            color: "#b4621f",
+            size: 15
+          },
+          showarrow: false
+        },
+        {
+          x: 0.5,
+          y: -0.13,
+          xref: "paper",
+          yref: "paper",
+          text: "* At least 20% of requests still open in Q1 or Q4",
+          font: {
+            size: 12,
+            color: "#666666"
+          },
+          showarrow: false
+        }
+      ]
+    };
+
+    el.innerHTML = "";
+
+    await Plotly.newPlot(el, [bars], layout, {
+      responsive: true,
+      displaylogo: false
+    });
+
+  } catch (error) {
+    el.innerHTML =
+      '<a href="charts/#gap">Open Figure 5 here</a>';
+  }
+}
+
+loadFigure2();
+loadFigure5();
+</script>
