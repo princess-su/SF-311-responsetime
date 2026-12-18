@@ -111,13 +111,9 @@ The following cleaning rules were applied sequentially. Each removed observation
 | Missing coordinates | 130,697 | Cannot be mapped to a tract |
 | Outside San Francisco | 22 | Outside the geographic study area |
 
-These exclusions were important because a request marked as closed does not necessarily indicate that a service was performed.
-
-For example, a duplicate request may be closed immediately because another case already exists. Similarly, a transferred request may be closed when another organization assumes responsibility. Including these cases could artificially reduce estimated closure times.
-
 After cleaning, **2,110,206 service requests remained in our dataset.**
 
-### 2.3 Selection of Service Request Types
+### 2.3 Service Request Types
 
 We selected 16 service request types involving identifiable geographic locations and actions performed by City departments or City contractors.
 
@@ -129,11 +125,6 @@ We selected 16 service request types involving identifiable geographic locations
 | Sewer | Sidewalk and Curb | Sign Repair |
 | Street Defects | Street and Sidewalk Cleaning | Streetlights |
 | Tree Maintenance | | |
-
-We excluded categories such as permit applications, general inquiries, payment status requests, and internal administrative records because their closure times do not represent comparable location-based municipal services.
-
-Requests handled by external organizations such as PG&E, AT&T, and USPS were also excluded because their service procedures fall outside the City's direct responsibility.
-
 
 
 ### 2.4 Cleaning Census Data
