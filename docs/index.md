@@ -138,9 +138,9 @@ After matching eligible tracts to the geographic boundary dataset, **203** censu
 
 ### 3.1 Spatial Join
 
-We projected both the request points and census tract boundaries to **EPSG:2227 (NAD83 / California zone 3, feet)**. This projected coordinate system covers the San Francisco area.
+We converted each request's longitude and latitude into a geographic point using Geopandas' `gpd.points_from_xy()` and projected both the request points and census tract boundaries to EPSG:2227 (NAD83 / California zone 3, feet). We use this because it can best reflect the San Francisco Area map.
 
-We used GeoPandas’ spatial join with the "within" predicate to identify the census tract containing each request. For unmatched points, an additional intersection check is enforced to identify points located directly on tract boundaries.
+We used GeoPandas’ spatial join `gpd.sjoin()` with the "within" predicate to identify the census tract containing each request. For unmatched points, an additional intersection check is enforced to identify points located directly on tract boundaries.
 
 | Spatial Join Result | Requests |
 |---|---:|
@@ -192,6 +192,8 @@ The meaning of a closed request varies across service categories. We classified 
 We want to specify this because a service type could fall into multiple clousure kind. For example, graffiti on public property may be removed by a City department (Work Done), while graffiti on private property may result in the property owner receiving a notice (Owner Notified). Combining these cases would compare two different administrative processes.
 
 Separating the 16 request types by closure kind produced 20 distinct comparison groups, so not every service type have multiple closure kinds.
+
+We used the pandas `groupby()` function to aggregate requests by service type, closure kind, and income quartile. For each group, we calculated the median closure time, number of closed requests, and percentage of requests still open.
 
 
 ## 4. Results and Analysis
