@@ -116,17 +116,9 @@ After cleaning, **2,110,206 service requests remained in our dataset.**
 
 ### 2.3 Service Request Types
 
-After excluding request types and subtypes outside the study scope, we retained 16 service request types involving identifiable geographic locations and actions performed by City departments or City contractors. These selection criteria allow us to compare municipal service performance across census tracts and income groups.
+After applying the cleaning and exclusion criteria described in Section 2.2, we retained 16 service request types. These categories involve identifiable geographic locations, services handled by City departments or City contractors, and identifiable service-related actions such as cleaning, repairs, inspections, or enforcement visits.
 
-| | | |
-|---|---|---|
-| Abandoned Vehicle | Blocked Street or Sidewalk | Damaged Property |
-| Encampments | Graffiti | Illegal Postings |
-| Litter Receptacles | Parking Enforcement | Rec and Park |
-| Sewer | Sidewalk and Curb | Sign Repair |
-| Street Defects | Street and Sidewalk Cleaning | Streetlights |
-| Tree Maintenance | | |
-
+![16 Service Request Categories](charts/service_categories.png)
 
 ### 2.4 Cleaning Census Data
 
